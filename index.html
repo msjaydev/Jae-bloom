@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbf6f2"><meta name="description" content="A softer way to understand your cycle. Private period tracking, cycle history and daily check-ins with Jae Bloom.">
+<title>Jae Bloom — Your cycle, in tune</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#mainContent">Skip to main content</a>
+<div class="app-shell">
+<aside class="sidebar">
+<a class="brand" href="#overview"><span class="brand-mark">✿</span><span>Jae <span class="brand-light">Bloom</span></span></a>
+<div class="side-label">YOUR SPACE</div>
+<nav class="side-nav" aria-label="Main navigation">
+<a class="nav-link active" href="#overview"><span>◷</span> Overview</a>
+<a class="nav-link" href="#calendar"><span>▦</span> My calendar</a>
+<a class="nav-link" href="#tracking"><span>＋</span> Log a period</a>
+<a class="nav-link" href="#journal"><span>✎</span> Daily journal</a>
+<a class="nav-link" href="#privacy"><span>♡</span> Privacy & data</a>
+</nav>
+<div class="sidebar-note"><div class="note-flower">✿</div><p>Every cycle is different. Get to know yours, one day at a time.</p><span>WITH LOVE, JAE BLOOM</span></div>
+<div class="profile" id="profileArea"><div class="avatar">♡</div><div><strong id="profileEmail">Your space</strong><small id="profileState">Sign in to sync</small></div><button class="more" id="signOut" hidden>↗</button></div>
+</aside>
+<main class="main" id="mainContent" tabindex="-1">
+<header class="topbar"><div class="mobile-brand"><span class="brand-mark">✿</span> Jae <span class="brand-light">Bloom</span></div><div class="breadcrumb">YOUR SPACE <span>/</span> OVERVIEW</div><div class="top-actions"><span class="today-label" id="todayLabel"></span><span class="sync-indicator" id="syncStatus" aria-live="polite">Private by design</span></div></header>
+<section class="welcome" id="overview"><div><p class="eyebrow" id="welcomeDate"></p><h1>A little more in <em>tune</em> with you.</h1><p class="subhead">Your body has its own rhythm. Let's get to know it.</p></div><div class="welcome-flower" aria-hidden="true">✿</div></section>
+<section class="public-learning panel" id="cycle-basics" aria-labelledby="cycleBasicsTitle">
+<div class="panel-head"><div><span class="eyebrow">CYCLE BASICS · NO ACCOUNT NEEDED</span><h2 id="cycleBasicsTitle">Getting to know your menstrual cycle</h2></div></div>
+<p class="journal-intro">You can read this guide without signing in or entering personal information. A menstrual cycle is counted from the first day of one period to the first day of the next. It is common for cycles to vary, especially during the first few years after periods begin.</p>
+<div class="public-learning-grid">
+<article><h3>1. Period</h3><p>The lining of the uterus sheds and leaves the body through the vagina. Bleeding often lasts several days; flow and symptoms differ from person to person.</p></article>
+<article><h3>2. Follicular phase</h3><p>This phase begins on the first day of bleeding. Hormone changes help an egg mature, while the uterine lining begins building again.</p></article>
+<article><h3>3. Ovulation</h3><p>An ovary releases an egg. The timing can vary from cycle to cycle, so a calendar cannot reliably tell you exactly when ovulation happens.</p></article>
+<article><h3>4. Luteal phase</h3><p>After ovulation, hormone levels change as the body prepares for a possible pregnancy. If pregnancy does not occur, the next period begins.</p></article>
+</div>
+<div class="public-learning-note"><strong>When to seek help</strong><p>Talk with a trusted healthcare professional if period pain or bleeding disrupts everyday life, bleeding is very heavy, periods stop unexpectedly, or you are worried about your cycle. Seek urgent medical help for severe pain, fainting, or bleeding that makes you feel very unwell.</p></div>
+<p class="public-learning-disclaimer">This is general education, not a diagnosis or a personal cycle prediction. Jae Bloom's calendar estimates are not contraception and should not be used to make medical decisions.</p>
+</section>
+
+<section class="auth-card" id="authPanel">
+<div class="auth-copy"><span class="eyebrow">YOUR PRIVATE SPACE</span><h2>Welcome to your rhythm.</h2><p>Create an account or sign in to keep your cycle history and check-ins safely synced across your devices.</p><p class="auth-disclosure">Before creating an account: the full privacy policy, Terms of Service, minimum-age policy, and formal privacy-request process are still being completed. If you need a fully documented privacy process today, please wait before creating an account.</p><ul><li>Private account-based tracking</li><li>Your history follows you across devices</li><li>Export or delete your data whenever you choose</li></ul></div>
+<form id="authForm" class="auth-form">
+<div class="auth-tabs"><button type="button" class="auth-tab active" data-mode="signup">Create account</button><button type="button" class="auth-tab" data-mode="signin">Sign in</button></div>
+<label for="authUsername">Username</label><input id="authUsername" type="text" autocomplete="username" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" required placeholder="Choose a username" autocapitalize="none">
+<label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="new-password" minlength="12" maxlength="72" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{12,72}" title="Use 12–72 characters with uppercase and lowercase letters, a number, and a symbol." required placeholder="12+ characters, mixed case, number & symbol"><small class="password-hint">Use a unique password. New passwords are checked against known breach data.</small>
+<button class="save-btn auth-submit" id="authSubmit" type="submit">Create my account <span>→</span></button>
+<button type="button" class="text-button" id="forgotPassword">Use a recovery code</button>
+<div class="recovery-box" id="recoveryNotice" hidden><strong>Save your recovery code</strong><p>This code is shown only once. Keep it somewhere private. Anyone with it can reset your password.</p><code id="recoveryCode"></code><div class="recovery-actions"><button type="button" class="secondary-btn" id="copyRecoveryCode">Copy code</button><button type="button" class="save-btn" id="continueAfterRecovery">I've saved it — continue</button></div></div>
+<div class="recovery-box" id="recoveryForm" hidden><strong>Reset with your recovery code</strong><label for="recoveryUsername">Username</label><input id="recoveryUsername" autocomplete="username" placeholder="Your username"><label for="recoveryCodeInput">Recovery code</label><input id="recoveryCodeInput" autocomplete="off" placeholder="JB-..."><label for="recoveryNewPassword">New password</label><input id="recoveryNewPassword" type="password" minlength="12" maxlength="72" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{12,72}" title="Use 12–72 characters with uppercase and lowercase letters, a number, and a symbol." autocomplete="new-password" placeholder="12+ characters, mixed case, number & symbol"><small class="password-hint">Choose a unique password not used on other sites.</small><button type="button" class="save-btn" id="recoverAccount">Reset password</button><button type="button" class="text-button" id="cancelRecovery">Back to sign in</button></div>
+<p id="authMessage" class="form-message" aria-live="polite"></p>
+<small>Username and password only — no email address or email verification. Your recovery code is your password-reset method.</small>
+</form>
+</section>
+
+<div id="tracker" hidden>
+<section class="hero-grid">
+<article class="cycle-card">
+<div class="card-heading"><div><span class="eyebrow">YOUR CYCLE</span><h2>Cycle at a glance</h2></div><span class="phase-pill" id="phasePill"><i></i> Waiting for entries</span></div>
+<div class="cycle-content"><div class="cycle-ring" id="cycleRing"><div class="ring-inner"><span>CYCLE</span><strong id="cycleDay">—</strong><small id="cycleLength">Log a period</small></div></div><div class="cycle-details"><h3 id="cycleHeadline">Your story starts here.</h3><p id="cycleSummary">Add your period start dates to see your personal cycle overview.</p><div class="progress-track"><span id="cycleProgress"></span></div><small id="cycleProgressLabel">Estimates need a little history</small></div></div>
+<div class="cycle-footer"><div><span class="mini-icon pink">♡</span><div><small>Next period · estimated</small><strong id="nextPeriod">Not enough data yet</strong></div></div><div><span class="mini-icon lilac">✧</span><div><small>Potential fertile window · estimated</small><strong id="fertileWindow">Not enough data yet</strong></div></div></div>
+</article>
+<article class="insight-card"><div class="insight-top"><span class="eyebrow">A NOTE FOR YOU</span><span class="sparkle">✧</span></div><div class="insight-art">☼</div><h2>Make room for<br>your own rhythm.</h2><p>Small check-ins can help you notice patterns over time. No pressure to have it all figured out.</p><a href="#journal" class="text-link">Check in with yourself <span>↗</span></a></article>
+</section>
+
+<section class="lower-grid">
+<article class="panel calendar-panel" id="calendar"><div class="panel-head"><div><span class="eyebrow">YOUR MONTH</span><h2 id="monthHeading"></h2></div><div class="month-controls"><button id="prevMonth" aria-label="Previous month">‹</button><button id="nextMonth" aria-label="Next month">›</button></div></div><div class="calendar-grid" id="calendarGrid"></div><div class="legend cycle-legend"><span><i class="period-dot"></i> Logged period</span><span><i class="predicted-period-dot"></i> Predicted period</span><span><i class="fertile-dot"></i> Potential fertile window</span><span><i class="lower-fertility-dot"></i> Lower estimated fertility</span><span><i class="today-dot"></i> Today</span></div><p class="fertility-caution">These calendar estimates can be wrong, especially with irregular cycles. Lower estimated fertility does not mean pregnancy is impossible. Do not use this calendar as contraception.</p></article>
+<article class="panel journal-panel" id="journal"><div class="panel-head"><div><span class="eyebrow">HOW ARE YOU FEELING?</span><h2>Your daily check-in</h2></div><span class="date-chip" id="checkinDate"></span></div><p class="journal-intro">A moment for you. What feels true today?</p><div class="mood-list" role="group" aria-label="Choose your mood"><button class="mood" data-mood="Good" aria-pressed="false"><span>☀️</span><small>Good</small></button><button class="mood" data-mood="Okay" aria-pressed="false"><span>🌤️</span><small>Okay</small></button><button class="mood" data-mood="Low" aria-pressed="false"><span>☁️</span><small>Low</small></button><button class="mood" data-mood="Tired" aria-pressed="false"><span>🌙</span><small>Tired</small></button><button class="mood" data-mood="Tender" aria-pressed="false"><span>🌷</span><small>Tender</small></button></div><label class="field-label" for="note">Anything else you'd like to note?</label><textarea id="note" maxlength="4000" placeholder="Energy, symptoms, little wins..."></textarea><button class="save-btn" id="saveCheckin">Save today's check-in <span>→</span></button><p class="save-status" id="saveStatus" aria-live="polite"></p></article>
+</section>
+
+<section class="panel tracking-panel" id="tracking"><div class="panel-head"><div><span class="eyebrow">YOUR HISTORY</span><h2>Log a period</h2></div></div><p class="journal-intro">Record only the first day you bleed. Add the last bleeding day if you know it; you do not need to enter dry or non-bleeding days. Jae Bloom needs at least 3 period start dates (2 usable cycle intervals) before it can estimate your next period and potential fertile window.</p>
+<form id="cycleForm" class="cycle-form">
+<div><label for="periodStart">Period started</label><input id="periodStart" type="date" required></div>
+<div><label for="periodEnd">Period ended <span>(optional)</span></label><input id="periodEnd" type="date"></div>
+<div><label for="periodNotes">Note <span>(optional)</span></label><input id="periodNotes" type="text" maxlength="2000" placeholder="Anything you'd like to remember"></div>
+<button type="submit" class="save-btn">Save period <span>→</span></button>
+</form><p id="cycleMessage" class="form-message" aria-live="polite"></p>
+<div class="history-wrap"><h3>Past periods</h3><div id="cycleHistory" class="history-list"><p class="empty-state">Your saved periods will appear here.</p></div></div>
+</section>
+
+<section class="learn-strip" id="learn"><div class="learn-icon">✿</div><div><span class="eyebrow">A LITTLE KNOWLEDGE GOES A LONG WAY</span><h2>Your cycle is more than your period.</h2><p>Cycle estimates are personal approximations, not medical predictions.</p></div><a href="#privacy" class="learn-link">How estimates work <span>↗</span></a></section>
+
+<section class="panel privacy-panel" id="privacy"><div class="panel-head"><div><span class="eyebrow">YOUR DATA, YOUR CHOICE</span><h2>Privacy & account</h2></div></div><p class="journal-intro">Your cycle and journal entries are sensitive personal information. They are stored in your private account and protected by database access rules. Jae Bloom does not sell your personal tracking data.</p><div class="privacy-actions"><button class="secondary-btn" id="exportData">Export my data</button><button class="secondary-btn" id="rotateRecoveryCode">Generate new recovery code</button><button class="secondary-btn" id="deleteAccount">Delete my account and data</button></div><details class="privacy-details"><summary>Read the privacy and estimate notes</summary><p><strong>What is stored:</strong> your username, period start/end dates, optional period notes, daily mood/check-in notes, and account authentication data. Your account uses a private internal sign-in identifier. You do not need to provide an email address, and Jae Bloom does not use email for signup, sign-in, verification, or password recovery.</p><p><strong>Where data goes:</strong> account records are stored in the Jae Bloom Supabase project in region <code>eu-west-1</code>. The website is delivered through Vercel. The page also loads its JavaScript library from esm.sh and typography from Google Fonts, so your browser makes requests to those providers when loading the site. No advertising or analytics tracker is currently installed. Your signed-in session is stored in your browser so you can stay signed in; avoid shared devices and sign out when finished.</p><p><strong>Access and retention:</strong> database row-level security restricts cycle and check-in records to their owning account. Your entries remain in your account until you remove them or delete the account. Export downloads a JSON copy of your entries. Account deletion permanently removes the account and its associated cycle and check-in records from the live application database. Provider backups and operational logs may have separate retention periods that must be confirmed with the providers. Your recovery code is stored as a one-way hash; keep the original code private and regenerate it if you think it has been exposed.</p><p><strong>Security and service operations:</strong> signup and password-recovery requests are rate-limited using a one-way hash of the request IP address. Vercel and Supabase may process technical request and security logs to operate and protect the service. Their applicable retention and processing terms should be reviewed in the full privacy notice.</p><p><strong>Support and privacy requests:</strong> contact Ms Jay at <a href="mailto:msj252439@gmail.com">msj252439@gmail.com</a>. A formal privacy-request process and a complete jurisdiction-specific privacy notice, legal operator identity, and age policy still need to be published before broad public promotion.</p><p><strong>Your choices:</strong> you can export your records, remove individual period entries, rotate your recovery code, or delete your account and its records from the Privacy &amp; account section.</p><p><strong>Cycle estimates:</strong> cycle length is estimated from intervals between recorded period start dates. A rough next-period date is shown after enough history is available; the calendar labels a potential fertile window, lower estimated fertility, and a predicted period using an assumed ovulation date (about 14 days before the estimated next period). These are rough calendar estimates, not a fertility assessment. Lower estimated fertility is not a safe day, and pregnancy is possible on any cycle day. Do not use Jae Bloom as contraception or for medical decisions. Consult a qualified healthcare professional for medical concerns.</p></details></section>
+</div>
+<footer>Made with care, for every version of you. <span>JAE BLOOM © 2026</span></footer>
+</main></div>
+<script src="config.js"></script>
+<script type="module" src="script.js"></script>
+</body></html>
